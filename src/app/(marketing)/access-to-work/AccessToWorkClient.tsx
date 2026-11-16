@@ -60,7 +60,7 @@ const faqs = [
   ['Does it affect my other benefits?', 'No. Access to Work grants do not affect Universal Credit, PIP, Employment Support Allowance, or any other benefits. It is completely separate from the benefits system.'],
   ['I\'m self-employed. Can I still apply?', 'Yes. Self-employed people are fully eligible. You\'ll need your Unique Taxpayer Reference (UTR) number when you apply. The process is the same as for employed applicants.'],
   ['What if the assessor recommends a different tool?', 'The assessor\'s recommendation is guidance, not a requirement. If they recommend assistive technology and you prefer DyslexiaWrite, you have the right to choose the tool that works best for you.'],
-  ['How much does Access to Work pay?', 'For software like DyslexiaWrite, the DWP pays 100% of the cost. There\'s no contribution required from you or your employer.'],
+  ['How much does Access to Work pay?', 'If your grant is approved, the DWP pays 100% of the cost for software like DyslexiaWrite. There\'s no contribution required from you or your employer — but this depends on your application being approved, which isn\'t guaranteed.'],
   ['I\'m about to start a new job. Can I apply now?', 'Yes. You can apply before you start a new job, so your DyslexiaWrite licence is ready from day one.'],
 ];
 
@@ -95,7 +95,7 @@ export default function AccessToWorkClient() {
       <section style={S.hero}>
         <div style={S.badge}>Access to Work — UK Government Scheme</div>
         <h1 style={S.h1}>Get DyslexiaWrite <em style={S.em}>completely free</em> through Access to Work</h1>
-        <p style={S.sub}>The UK government will pay for your DyslexiaWrite licence. No cost to you. No cost to your employer. Here's exactly how to get it.</p>
+        <p style={S.sub}>If your application's approved, the UK government pays for your DyslexiaWrite licence — no cost to you, no cost to your employer. Here's exactly how to apply.</p>
         <div style={S.actions}>
           <a href="#steps" style={S.btnPrimary}>Show me how</a>
           <a href="#get-started" style={S.btnSecondary}>I already have a grant</a>
@@ -119,7 +119,7 @@ export default function AccessToWorkClient() {
         </div>
         <div style={S.benefitsGrid}>
           {[
-            ['✅','Completely free to you','The DWP pays 100% of the cost. You don\'t pay anything, and neither does your employer in most cases.'],
+            ['✅','Free to you once approved','The DWP pays 100% of the licence cost for an approved grant. You don\'t pay anything, and neither does your employer.'],
             ['✅','No effect on other benefits','Grants don\'t affect Universal Credit, PIP, or any other benefits. It doesn\'t matter how much you earn.'],
             ['✅','Available to everyone in work','Full-time, part-time, self-employed, or about to start a new job. As long as you\'re 16+ in England, Scotland, or Wales.'],
             ['✅','Your employer doesn\'t have to know the details','You apply directly to the DWP. They\'ll confirm you work there, but don\'t see grant details.'],

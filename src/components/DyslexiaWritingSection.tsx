@@ -45,6 +45,9 @@ export function DyslexiaWritingSection() {
             <Link href="/guides/best-fonts-for-dyslexia" style={{ fontSize: '14px', fontWeight: 600, color: landing.teal, textDecoration: 'none' }}>
               Best fonts for dyslexia →
             </Link>
+            <Link href="/guides/best-writing-tools-for-dyslexia" style={{ fontSize: '14px', fontWeight: 600, color: landing.teal, textDecoration: 'none' }}>
+              Best writing tools for dyslexia →
+            </Link>
           </div>
         </Reveal>
       </div>

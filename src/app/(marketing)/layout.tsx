@@ -20,9 +20,12 @@ const atkinson = Atkinson_Hyperlegible({
 });
 
 export const metadata: Metadata = {
-  title: "Dyslexia Writing Tools for Clear, Confident Writing | DyslexiaWrite",
+  // `absolute` stops the root layout's "%s | DyslexiaWrite" template from
+  // wrapping this again — this title already ends in "| DyslexiaWrite", so
+  // without `absolute` it rendered as "...| DyslexiaWrite | DyslexiaWrite".
+  title: { absolute: "Dyslexia Writing Tools for Clear, Confident Writing | DyslexiaWrite" },
   description:
-    "Dyslexia writing tools and support: dictation, text simplification, and read-aloud built for dyslexic writers. Dyslexia-friendly fonts, high-contrast themes, and easy exports.",
+    "AI text simplification, sentence rewriting, read-aloud, and dyslexia-friendly fonts in one writing app. Built for dyslexic writers — free to start.",
   alternates: { canonical: "https://www.dyslexiawrite.com/" },
   openGraph: {
     title: "DyslexiaWrite — Write, Simplify & Read Aloud",

@@ -198,6 +198,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedLinks: [
+      { label: 'Best writing tools for dyslexia: an honest comparison', href: '/guides/best-writing-tools-for-dyslexia' },
       { label: 'Is DyslexiaWrite funded through Access to Work?', href: '/access-to-work' },
       { label: 'Full feature and pricing comparison', href: '/compare' },
       { label: 'How DyslexiaWrite compares to Grammarly', href: '/vs/grammarly' },
@@ -289,6 +290,8 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedLinks: [
+      { label: 'Dyslexia writing support: practical tips and tools', href: '/guides/how-to-write-with-dyslexia' },
+      { label: 'Best writing tools for dyslexia: an honest comparison', href: '/guides/best-writing-tools-for-dyslexia' },
       { label: 'Is DyslexiaWrite funded through Access to Work?', href: '/access-to-work' },
       { label: 'How DyslexiaWrite compares to Microsoft Immersive Reader', href: '/vs/immersive-reader' },
       { label: 'Full feature and pricing comparison', href: '/compare' },
@@ -414,10 +417,12 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Can Access to Work pay for spelling and writing software?',
-        a: 'Yes. Access to Work, a UK government grant, can fund assistive writing software like DyslexiaWrite in full for employed and self-employed adults in England, Scotland and Wales.',
+        a: 'Potentially, yes. Access to Work, a UK government grant, can fund assistive writing software like DyslexiaWrite in full for employed and self-employed adults in England, Scotland and Wales — subject to an assessment and approval, which isn\'t guaranteed.',
       },
     ],
     relatedLinks: [
+      { label: 'Dyslexia writing support: practical tips and tools', href: '/guides/how-to-write-with-dyslexia' },
+      { label: 'Best writing tools for dyslexia: an honest comparison', href: '/guides/best-writing-tools-for-dyslexia' },
       { label: 'Is DyslexiaWrite funded through Access to Work?', href: '/access-to-work' },
       { label: 'How DyslexiaWrite compares to Grammarly', href: '/vs/grammarly' },
       { label: 'How DyslexiaWrite compares to ClaroRead', href: '/vs/claroread' },
@@ -427,6 +432,119 @@ export const GUIDES: Guide[] = [
       { label: 'NHS — Dyslexia in adults', url: 'https://www.nhs.uk/conditions/dyslexia-in-adults/' },
       { label: 'Equality Act 2010 (legislation.gov.uk)', url: 'https://www.legislation.gov.uk/ukpga/2010/15/contents' },
       { label: 'Disability Discrimination Act 1995 — Northern Ireland (legislation.gov.uk)', url: 'https://www.legislation.gov.uk/ukpga/1995/50/contents' },
+    ],
+  },
+  {
+    slug: 'best-writing-tools-for-dyslexia',
+    title: 'Best Writing Tools for Dyslexia in 2026',
+    h1: 'Best Writing Tools for Dyslexia: An Honest Comparison',
+    description:
+      'A fair comparison of the main writing tools for dyslexia — DyslexiaWrite, Read&Write, Ghotit, ClaroRead, Microsoft Immersive Reader and Grammarly — and what each one actually does.',
+    publishedAt: '2026-11-16',
+    readingTime: '7 min read',
+    author: { name: 'Simon Lane', title: 'Founder, DyslexiaWrite' },
+    ctaText: 'Try DyslexiaWrite free and see if it fits how you write',
+    sections: [
+      {
+        paragraphs: [
+          "There isn't one \"best\" tool for dyslexia, because dyslexia doesn't get in the way of writing in just one place. Some people's biggest obstacle is getting words onto the page at all; for others it's proofreading, or reading back what they've written, or just the fatigue of forming sentences. We make one of the tools below, so we're not a neutral reviewer — but we'd rather you pick the right fit, including a different one, than pick us for the wrong reason. Here's what each one actually does.",
+        ],
+      },
+      {
+        heading: 'At a glance',
+        paragraphs: [
+          "A quick comparison before the detail below. \"Best for\" is the thing each tool is built around, not a ranking.",
+        ],
+        table: {
+          headers: ['Tool', 'Best for', 'Price'],
+          rows: [
+            ['DyslexiaWrite', 'Writing and understanding together — simplifying, rewriting, reading support, in one app', 'Free tier; paid plans from £6.99/mo'],
+            ['Microsoft Immersive Reader', 'Free reading support inside Word, Outlook, Teams and Edge', 'Free'],
+            ['Read&Write (Texthelp)', 'A broad literacy toolkit across many apps — common in schools and workplaces', 'Paid, usually via institutional licence'],
+            ['Ghotit', 'Spelling and grammar correction tuned to dyslexic error patterns specifically', 'Paid, individual licence'],
+            ['ClaroRead', 'Text-to-speech while you type, plus scan-and-read for printed text', 'Paid, individual licence'],
+            ['Grammarly', 'General grammar/style checking for any writer, not dyslexia-specific', 'Free tier; paid plans'],
+          ],
+        },
+      },
+      {
+        heading: 'DyslexiaWrite',
+        paragraphs: [
+          "Built specifically around the two things that tend to compound for dyslexic writers: getting ideas down (dictation, a Writing Coach, sentence rewriting for tone and clarity) and reading back what's there, your own writing or anything else (read-aloud with word-level highlighting, adjustable fonts and page tint, page simplification via the Chrome extension). It also includes a conventional, rules-based grammar/spell checker — off by default — but that's one feature among several, not the main point of the product.",
+        ],
+      },
+      {
+        heading: 'Microsoft Immersive Reader',
+        paragraphs: [
+          "Free, and already built into Word, OneNote, Outlook, Teams and Edge if you use Microsoft 365. It reads text aloud with line focus and syllable breakdown, which genuinely helps with reading fluency. It doesn't help with writing itself, dictation, or rewriting — it's a reading tool, not a writing one. If you already live in Microsoft apps and just need reading support, it's the easiest free option. See our full comparison of DyslexiaWrite vs Microsoft Immersive Reader.",
+        ],
+      },
+      {
+        heading: 'Read&Write by Texthelp',
+        paragraphs: [
+          "The most comprehensive toolkit on this list — word prediction, text-to-speech, study and research tools, all bundled together and working across many applications, not just one editor. It's also the one most schools and workplaces already have through an institutional licence, which is worth checking before buying anything else. The breadth is the trade-off too: it's a bigger, more complex tool than something built around just writing and reading back.",
+        ],
+      },
+      {
+        heading: 'Ghotit Real Writer & Reader',
+        paragraphs: [
+          "Built specifically to catch the kind of spelling and grammar errors dyslexic and dysgraphic writers make — not generic typos, but phonetic spellings and malapropisms that standard spellcheck usually misses. If spelling correction specifically is your main obstacle, this is a genuine specialist in that one area. It's narrower than an all-in-one tool: less built around dictation, reading support or rewriting for tone.",
+        ],
+      },
+      {
+        heading: 'ClaroRead',
+        paragraphs: [
+          "A talking word processor: it reads your text aloud as you type, with word highlighting, plus a scan-and-read feature for printed documents via your phone's camera. Strong if read-aloud while writing is what you need most. See our full comparison of DyslexiaWrite vs ClaroRead.",
+        ],
+      },
+      {
+        heading: 'Grammarly',
+        paragraphs: [
+          "Grammarly isn't built for dyslexia specifically — it's a general grammar and style checker used by all kinds of writers. It's thorough at catching conventional errors, but its feedback leans on grammatical terminology (passive voice, comma splices) that can be its own obstacle if labelling the error isn't what helps you fix it. See our full comparison of DyslexiaWrite vs Grammarly.",
+        ],
+      },
+      {
+        heading: 'What to actually look for',
+        paragraphs: [
+          "Before comparing feature lists, it's worth being honest about where your own friction actually is:",
+        ],
+        list: [
+          "Getting started — if a blank page is the hardest part, prioritise dictation and a tool that helps you plan, not just correct.",
+          "Proofreading your own writing — look for read-aloud with word-level highlighting, not just a text-to-speech button.",
+          "Spelling specifically — a dyslexia-tuned checker (like Ghotit, or DyslexiaWrite's grammar check) will catch more than generic spellcheck.",
+          "Reading other people's documents — page/document simplification and adjustable fonts matter more here than writing features.",
+          "Cost — check what your school or employer already has (Read&Write and Immersive Reader are often already available) before paying for something new.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the best free tool for dyslexia?',
+        a: "Microsoft Immersive Reader is the strongest free option if you already use Microsoft 365 and mainly need reading support. DyslexiaWrite's free tier covers simplification, basic rewriting and read-aloud if you also want help writing, not just reading.",
+      },
+      {
+        q: 'Do I need separate tools for reading and writing?',
+        a: "Not necessarily. Microsoft Immersive Reader, Read&Write, ClaroRead and Ghotit each focus on one side more than the other (mostly reading, or mostly spelling/grammar). DyslexiaWrite and Read&Write are the two here built to cover both in one place.",
+      },
+      {
+        q: 'Can any of these be funded rather than paid for myself?',
+        a: "In the UK, Access to Work can fund assistive writing software for employed and self-employed adults, subject to an assessment and approval — it isn't automatic. Disabled Students' Allowance may help students, though the rules for assistive software under DSA are currently under review, so check the current position before relying on it.",
+      },
+    ],
+    relatedLinks: [
+      { label: 'Dyslexia writing support: practical tips and tools', href: '/guides/how-to-write-with-dyslexia' },
+      { label: 'How DyslexiaWrite compares to Grammarly', href: '/vs/grammarly' },
+      { label: 'How DyslexiaWrite compares to ClaroRead', href: '/vs/claroread' },
+      { label: 'How DyslexiaWrite compares to Microsoft Immersive Reader', href: '/vs/immersive-reader' },
+      { label: 'Full feature and pricing comparison', href: '/compare' },
+      { label: 'Is DyslexiaWrite funded through Access to Work?', href: '/access-to-work' },
+    ],
+    references: [
+      { label: 'British Dyslexia Association — dyslexia factsheet', url: 'https://www.bdadyslexia.org.uk/dyslexia' },
+      { label: 'Microsoft — Immersive Reader', url: 'https://www.microsoft.com/en-us/education/products/immersive-reader' },
+      { label: 'Texthelp — Read&Write', url: 'https://www.texthelp.com/products/read-write-education/' },
+      { label: 'Ghotit — Real Writer & Reader', url: 'https://www.ghotit.com/' },
+      { label: 'ClaroSoftware — ClaroRead', url: 'https://www.clarosoftware.com/claroread' },
     ],
   },
 ];
