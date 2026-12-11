@@ -88,10 +88,16 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     }
 
     try {
+      // `info.editable` tells us whether the right-clicked selection was
+      // inside an editable field (a compose box, a textarea) rather than
+      // read-only page content. A DSA licence may only Simplify reading
+      // material, so this is what lets the server tell the two apart —
+      // it doesn't change anything for any other account.
+      const context = info.editable ? 'editor' : 'reader';
       const res = await fetch('https://www.dyslexiawrite.com/api/simplify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${dw_token}` },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, context }),
       });
       const data = await res.json();
       if (!res.ok) {

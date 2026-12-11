@@ -262,10 +262,12 @@ simplifyBtn.addEventListener('click', async () => {
   connectPanel.style.display = 'none';
 
   try {
+    // This button simplifies the popup's own scratchpad draft, not
+    // imported/pasted reading material, so it's always sent as 'editor'.
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, context: 'editor' }),
     });
     const data = await res.json();
 
@@ -356,6 +358,18 @@ rewriteBtn.addEventListener('click', async () => {
     }
 
     const raw = await res.text();
+
+    if (!res.ok) {
+      let msg = 'Something went wrong. Please try again.';
+      try {
+        const errData = JSON.parse(raw);
+        msg = errData?.message || errData?.error || msg;
+      } catch { /* not JSON — keep default message */ }
+      rewriteCards.innerHTML = `<div style="color:#991b1b;font-size:13px;">${msg.replace(/</g, '&lt;')}</div>`;
+      rewritePanel.style.display = 'block';
+      return;
+    }
+
     let alternatives = [];
     try {
       const clean = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();

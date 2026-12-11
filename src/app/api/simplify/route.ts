@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 import { createSupabaseServerClient } from '@/lib/supabase';
+import { isDsaPlan } from '@/lib/dsa';
 
 function getExtensionSecret() {
   const s = process.env.EXTENSION_TOKEN_SECRET;
@@ -87,6 +88,11 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => null as any);
     const text = String(body?.text ?? '').trim();
     const isSchoolMode = body?.isSchoolMode === true;
+    // The caller declares whether this text is reading material (imported/
+    // pasted content, a web page, a selection on someone else's page) or the
+    // user's own composition. Defaults to 'editor' — i.e. restricted — so an
+    // old/updated caller that forgets to send it fails closed, not open.
+    const context: 'editor' | 'reader' = body?.context === 'reader' ? 'reader' : 'editor';
     if (!text) {
       return NextResponse.json({ error: "Missing 'text' string" }, { status: 400, headers: H });
     }
@@ -102,6 +108,7 @@ export async function POST(req: NextRequest) {
 
     let userId: string | null = null;
     let isPro = false;
+    let plan: unknown = undefined;
 
     if (bearerToken) {
       if (!secret) {
@@ -121,6 +128,7 @@ export async function POST(req: NextRequest) {
         const client = await clerkClient();
         const user = await client.users.getUser(userId);
         isPro = (user.publicMetadata as any)?.isPro === true;
+        plan = (user.publicMetadata as any)?.plan;
       } catch {
         isPro = false;
       }
@@ -132,19 +140,37 @@ export async function POST(req: NextRequest) {
       }
       const meta = (session.sessionClaims?.publicMetadata ?? {}) as Record<string, unknown>;
       isPro = meta.isPro === true;
+      plan = meta.plan;
       // sessionClaims is a cached JWT snapshot — a recent upgrade can still
       // read as false here until the token refreshes. Trust a positive
       // claim immediately; double-check a negative one before rate-limiting
-      // someone who's actually Pro.
-      if (!isPro) {
+      // someone who's actually Pro. Also re-fetch if `plan` itself is
+      // missing from the claim (e.g. a JWT template that doesn't forward
+      // it) so a DSA licence can't slip through as unrestricted just
+      // because the cached claim is incomplete.
+      if (!isPro || plan === undefined) {
         try {
           const client = await clerkClient();
           const user = await client.users.getUser(userId);
           isPro = (user.publicMetadata as any)?.isPro === true;
+          plan = (user.publicMetadata as any)?.plan ?? plan;
         } catch {
           // leave isPro as false if the lookup itself fails
         }
       }
+    }
+
+    // DSA licences may only Simplify reading material, never their own
+    // writing — enforced here, not just by hiding the button, since the
+    // client's declared context can't be trusted to be honest on its own.
+    if (isDsaPlan(plan) && context !== 'reader') {
+      return NextResponse.json(
+        {
+          error: 'DSA_RESTRICTED',
+          message: 'Simplify isn’t available on your own writing on a DSA licence — only on imported or pasted reading material.',
+        },
+        { status: 403, headers: H }
+      );
     }
 
     // 3) provider + key

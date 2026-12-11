@@ -3,6 +3,7 @@ import 'server-only';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
+import { isDsaPlan } from '@/lib/dsa';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -188,11 +189,13 @@ export async function POST(req: NextRequest) {
   // actually denying a paying user access.
   const meta = (session.sessionClaims?.publicMetadata ?? {}) as Record<string, unknown>;
   let isPro = meta.isPro === true;
-  if (!isPro) {
+  let plan: unknown = meta.plan;
+  if (!isPro || plan === undefined) {
     try {
       const client = await clerkClient();
       const user = await client.users.getUser(userId);
       isPro = (user.publicMetadata as any)?.isPro === true;
+      plan = (user.publicMetadata as any)?.plan ?? plan;
     } catch {
       // leave isPro as false if the lookup itself fails
     }
@@ -200,6 +203,13 @@ export async function POST(req: NextRequest) {
   if (!isPro) {
     return NextResponse.json(
       { error: 'NOT_PRO', message: 'The Writing Coach is a Pro feature. Upgrade to get personalized feedback.' },
+      { status: 403 }
+    );
+  }
+  // Refused server-side for DSA licences, not just hidden in the UI.
+  if (isDsaPlan(plan)) {
+    return NextResponse.json(
+      { error: 'DSA_RESTRICTED', message: 'The Writing Coach isn’t available on a DSA licence.' },
       { status: 403 }
     );
   }

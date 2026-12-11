@@ -36,6 +36,8 @@ import { CoachDrawer } from '@/components/CoachDrawer';
 import { AccessibilityDrawer } from '@/components/AccessibilityDrawer';
 import { AgentChat } from '@/components/AgentChat';
 import { useSchoolMode } from '@/hooks/useSchoolMode';
+import { useDsaMode } from '@/hooks/useDsaMode';
+import { DsaReaderPanel } from '@/components/DsaReaderPanel';
 import { getCopy } from '@/lib/schoolCopy';
 import { useT, useLanguage } from '@/lib/i18n';
 import { SuccessCelebration } from '@/components/Onboarding';
@@ -84,6 +86,12 @@ function PageBody() {
   // Reading Support Panel
   const [readingMode, setReadingMode] = useState<ReadingMode>('clean');
 
+  // DSA licence: a separate box for reading material, since Simplify isn't
+  // available on the student's own writing. Never saved as part of the
+  // document.
+  const [dsaReaderText, setDsaReaderText] = useState('');
+  const [dsaReaderSimplified, setDsaReaderSimplified] = useState('');
+
   // Writing Coach Drawer
   const [coachPanelOpen, setCoachPanelOpen] = useState(false);
 
@@ -120,10 +128,11 @@ function PageBody() {
   const [usageCount, setUsageCount] = useState(0);
   const [usageLimit] = useState(5);
   const [isPro, setIsPro] = useState(false);
+  const { isDsa } = useDsaMode();
 
   // Auto-open the assistant after 3 min of editor inactivity (Pro only, once per session)
   useEffect(() => {
-    if (!isPro || !aiFeaturesEnabled) return;
+    if (!isPro || !aiFeaturesEnabled || isDsa) return;
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     if (words < 20 || agentOpen || agentAutoOpenFired.current) return;
 
@@ -139,7 +148,7 @@ function PageBody() {
       if (agentAutoOpenTimer.current) clearTimeout(agentAutoOpenTimer.current);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, isPro, aiFeaturesEnabled]);
+  }, [text, isPro, aiFeaturesEnabled, isDsa]);
 
   // School session tracking (counts only, no content ever sent)
   const [sessionSimplifications, setSessionSimplifications] = useState(0);
@@ -281,13 +290,15 @@ function PageBody() {
 
   // If AI features are turned off while an AI panel happens to be open,
   // close it immediately rather than leaving it usable until next reload.
+  // Also closes them for a DSA licence, which can never use these panels
+  // regardless of the toggle.
   useEffect(() => {
-    if (aiFeaturesEnabled) return;
+    if (aiFeaturesEnabled && !isDsa) return;
     setCoachPanelOpen(false);
     setAgentOpen(false);
     setShowRewriteModal(false);
     setFloatingRewrite(null);
-  }, [aiFeaturesEnabled]);
+  }, [aiFeaturesEnabled, isDsa]);
 
   // ----- Document Management -----
 
@@ -659,6 +670,10 @@ function PageBody() {
   const simplifyText = async () => {
     if (!aiFeaturesEnabled) {
       toast.info(t('toast.aiFeaturesDisabled'));
+      return;
+    }
+    if (isDsa) {
+      toast.info('Simplify isn’t available on your own writing on a DSA licence — use the reading material box below.');
       return;
     }
     if (!text.trim()) {
@@ -1160,6 +1175,10 @@ function PageBody() {
       toast.info(t('toast.aiFeaturesDisabled'));
       return;
     }
+    if (isDsa) {
+      toast.info('Rewrite sentence isn’t available on a DSA licence.');
+      return;
+    }
     // Try to get selection from textarea (normal mode)
     if (textareaRef.current) {
       const textarea = textareaRef.current;
@@ -1269,13 +1288,18 @@ function PageBody() {
         onSimplify={simplifyText}
         loading={loading}
         onRewrite={handleRewriteSentence}
-        aiFeaturesEnabled={aiFeaturesEnabled}
+        aiFeaturesEnabled={aiFeaturesEnabled && !isDsa}
+        dsaMode={isDsa}
         grammarCheckEnabled={grammarCheckEnabled}
         onGrammarCheckToggle={() => setGrammarCheckEnabled(!grammarCheckEnabled)}
         isPro={isPro}
         onUpgradeClick={() => router.push('/pricing')}
         coachPanelOpen={coachPanelOpen}
         onCoachPanelToggle={() => {
+          if (!coachPanelOpen && isDsa) {
+            toast.info('The Writing Coach isn’t available on a DSA licence.');
+            return;
+          }
           if (!coachPanelOpen && !aiFeaturesEnabled) {
             toast.info(t('toast.aiFeaturesDisabled'));
             return;
@@ -1284,6 +1308,10 @@ function PageBody() {
         }}
         agentOpen={agentOpen}
         onAgentToggle={() => {
+          if (!agentOpen && isDsa) {
+            toast.info('The Writing Mentor isn’t available on a DSA licence.');
+            return;
+          }
           if (!agentOpen && !aiFeaturesEnabled) {
             toast.info(t('toast.aiFeaturesDisabled'));
             return;
@@ -1590,10 +1618,28 @@ function PageBody() {
       <div className="max-w-4xl px-4 mx-auto">
         <OCRImport
           onTextAction={(ocrText) => {
+            // On a DSA licence, imported text is reading material, not part
+            // of the document — it goes to the reader box below, not here.
+            if (isDsa) {
+              setDsaReaderText((prev) => (prev ? prev + '\n\n' : '') + ocrText);
+              return;
+            }
             setText((prev) => (prev ? prev + '\n\n' : '') + ocrText);
           }}
         />
       </div>
+
+      {/* DSA licence: reading material box — Simplify works here, not in the document above */}
+      {isDsa && (
+        <div className="max-w-4xl px-4 mx-auto">
+          <DsaReaderPanel
+            text={dsaReaderText}
+            onTextChange={setDsaReaderText}
+            simplifiedText={dsaReaderSimplified}
+            onSimplifiedTextChange={setDsaReaderSimplified}
+          />
+        </div>
+      )}
 
       {/* Simplified Text card */}
       {simplifiedText && (

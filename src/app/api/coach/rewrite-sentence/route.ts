@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 import { createSupabaseServerClient } from '@/lib/supabase';
+import { isDsaPlan } from '@/lib/dsa';
 
 const FREE_REWRITE_LIMIT = 3;
 
@@ -238,6 +239,7 @@ export async function POST(req: NextRequest) {
 
   let userId: string | null = null;
   let isPro = false;
+  let plan: unknown = undefined;
 
   if (bearerToken) {
     if (!secret) {
@@ -256,6 +258,7 @@ export async function POST(req: NextRequest) {
       const client = await clerkClient();
       const user = await client.users.getUser(userId);
       isPro = (user.publicMetadata as any)?.isPro === true;
+      plan = (user.publicMetadata as any)?.plan;
     } catch {
       isPro = false;
     }
@@ -267,19 +270,30 @@ export async function POST(req: NextRequest) {
     }
     const meta = (session.sessionClaims?.publicMetadata ?? {}) as Record<string, unknown>;
     isPro = meta.isPro === true;
+    plan = meta.plan;
     // sessionClaims is a cached JWT snapshot — a recent upgrade can still
     // read as false here until the token refreshes. Trust a positive claim
     // immediately; double-check a negative one before rate-limiting someone
-    // who's actually Pro.
-    if (!isPro) {
+    // who's actually Pro. Also re-fetch if `plan` is missing from the claim.
+    if (!isPro || plan === undefined) {
       try {
         const client = await clerkClient();
         const user = await client.users.getUser(userId);
         isPro = (user.publicMetadata as any)?.isPro === true;
+        plan = (user.publicMetadata as any)?.plan ?? plan;
       } catch {
         // leave isPro as false if the lookup itself fails
       }
     }
+  }
+
+  // Refused server-side for DSA licences, not just hidden in the UI.
+  if (isDsaPlan(plan)) {
+    return jsonError(
+      403,
+      { error: 'DSA_RESTRICTED', message: 'Rewrite sentence isn’t available on a DSA licence.' },
+      baseHdrs
+    );
   }
 
   // Free tier: FREE_REWRITE_LIMIT/day, claimed atomically up front (see

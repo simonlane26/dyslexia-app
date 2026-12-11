@@ -81,13 +81,24 @@
     return avgWordLen > 5.5 || avgSentLen > 16;
   }
 
+  // Combined selector for every platform's compose box (defined further
+  // down as COMPOSE_SELECTORS) plus any generic editable region — "simplify
+  // this page" should never pick up a draft the person hasn't sent yet,
+  // regardless of which site it's on or who's using the extension.
+  function composeExclusionSelector() {
+    const platformSelectors = Object.values(COMPOSE_SELECTORS).join(', ');
+    return `${platformSelectors}, [contenteditable="true"], [contenteditable=""], textarea`;
+  }
+
   function findTextBlocks() {
     const seen = new Set();
     const blocks = [];
+    const excludeSelector = composeExclusionSelector();
     document.querySelectorAll('p, li, h2, h3, h4, td, th, blockquote, dd, figcaption').forEach(el => {
       if (seen.has(el)) return;
       if (el.dataset.dwProcessed) return;
       if (el.closest('script, style, code, pre, nav, header, footer, [role="navigation"], [role="banner"], [role="menubar"], form, noscript')) return;
+      if (el.closest(excludeSelector)) return;
       const text = (el.innerText || '').trim();
       if (text.length < 50) return;
       if (!needsSimplification(text)) return;

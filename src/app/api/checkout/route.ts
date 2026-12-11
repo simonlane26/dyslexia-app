@@ -11,7 +11,8 @@ type PlanKey =
   | "pro_annual"
   | "school_starter"
   | "school_mid"
-  | "school_full";
+  | "school_full"
+  | "dsa";
 
 const PLAN_TO_PRICE_ENV: Record<PlanKey, string> = {
   pro_monthly: "STRIPE_PRO_PRICE_ID",
@@ -19,6 +20,11 @@ const PLAN_TO_PRICE_ENV: Record<PlanKey, string> = {
   school_starter: "STRIPE_SCHOOL_STARTER_PRICE_ID",
   school_mid: "STRIPE_SCHOOL_MID_PRICE_ID",
   school_full: "STRIPE_SCHOOL_FULL_PRICE_ID",
+  // Same isPro-granting flow as the other plans — the webhook already
+  // stores whatever `plan` string is in the checkout metadata verbatim,
+  // so a "dsa"-tagged price just needs its price ID set here once it
+  // exists in Stripe; everything downstream (gating) already checks for it.
+  dsa: "STRIPE_DSA_PRICE_ID",
 };
 
 function requireEnv(name: string) {
@@ -40,7 +46,7 @@ export async function POST(req: Request) {
     const plan = body?.plan as PlanKey | undefined;
     if (!plan || !(plan in PLAN_TO_PRICE_ENV)) {
       return NextResponse.json(
-        { error: "Invalid plan. Use: pro_monthly, pro_annual, school_starter, school_mid, school_full" },
+        { error: "Invalid plan. Use: pro_monthly, pro_annual, school_starter, school_mid, school_full, dsa" },
         { status: 400 }
       );
     }

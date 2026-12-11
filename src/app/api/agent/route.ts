@@ -2,6 +2,7 @@ import 'server-only';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { auth, currentUser } from '@clerk/nextjs/server';
+import { isDsaPlan } from '@/lib/dsa';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -206,6 +207,13 @@ export async function POST(req: NextRequest) {
     (user?.unsafeMetadata as any)?.isPro === true;
   if (!isPro) {
     return NextResponse.json({ error: 'PRO_REQUIRED' }, { status: 403 });
+  }
+
+  // The Writing Mentor is refused server-side for DSA licences, not just
+  // hidden in the UI (and its auto-open is disabled client-side too).
+  const plan = (user?.publicMetadata as any)?.plan ?? (user?.unsafeMetadata as any)?.plan;
+  if (isDsaPlan(plan)) {
+    return NextResponse.json({ error: 'DSA_RESTRICTED', message: 'The Writing Mentor isn’t available on a DSA licence.' }, { status: 403 });
   }
 
   // 3) Parse body

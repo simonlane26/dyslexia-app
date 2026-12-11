@@ -49,6 +49,7 @@ interface FixedToolbarProps {
   loading: boolean;
   onRewrite: () => void;
   aiFeaturesEnabled: boolean;
+  dsaMode?: boolean;
   grammarCheckEnabled: boolean;
   onGrammarCheckToggle: () => void;
   isPro: boolean;
@@ -88,6 +89,7 @@ export function FixedToolbar({
   loading,
   onRewrite,
   aiFeaturesEnabled,
+  dsaMode = false,
   grammarCheckEnabled,
   onGrammarCheckToggle,
   isPro,
@@ -354,7 +356,7 @@ export function FixedToolbar({
             weight="bold"
             disabled={!text.trim() || !aiFeaturesEnabled}
             onClick={onRewrite}
-            title={!aiFeaturesEnabled ? 'AI features are turned off in Settings' : isPro ? 'Rewrite selected sentence with multiple tones' : 'Rewrite — Simpler mode free (3/day)'}
+            title={!aiFeaturesEnabled ? (dsaMode ? 'Not available on a DSA licence' : 'AI features are turned off in Settings') : isPro ? 'Rewrite selected sentence with multiple tones' : 'Rewrite — Simpler mode free (3/day)'}
             icon={<Edit3 size={15} />}
             label={t('toolbar.rewrite')}
           />
@@ -364,7 +366,7 @@ export function FixedToolbar({
               weight="bold"
               disabled={loading || !text.trim() || !aiFeaturesEnabled}
               onClick={() => { onSimplify(); dismissSimplifyTip(); }}
-              title={!aiFeaturesEnabled ? 'AI features are turned off in Settings' : 'Simplify text'}
+              title={!aiFeaturesEnabled ? (dsaMode ? 'Not available on your own writing on a DSA licence — use the reading material box below' : 'AI features are turned off in Settings') : 'Simplify text'}
               icon={<Sparkles size={15} />}
               label={copy.simplifyLabel}
             />
@@ -384,7 +386,7 @@ export function FixedToolbar({
               pro={!isPro}
               disabled={isPro && !aiFeaturesEnabled}
               onClick={() => isPro ? onCoachPanelToggle() : setProPopover(proPopover === 'coach' ? null : 'coach')}
-              title={isPro && !aiFeaturesEnabled ? 'AI features are turned off in Settings' : isPro ? `Toggle ${copy.aiCoachLabel} panel` : `${copy.aiCoachLabel} — Pro feature`}
+              title={isPro && !aiFeaturesEnabled ? (dsaMode ? 'Not available on a DSA licence' : 'AI features are turned off in Settings') : isPro ? `Toggle ${copy.aiCoachLabel} panel` : `${copy.aiCoachLabel} — Pro feature`}
               icon={<Brain size={15} />}
               label={copy.aiCoachButton}
             />
