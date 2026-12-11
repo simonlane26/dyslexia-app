@@ -8,7 +8,7 @@ import {
 
 import Link from 'next/link';
 import React, { type CSSProperties } from 'react';
-import { Check, Star, Users, School, Sparkles, Volume2, Download, Palette, Briefcase } from 'lucide-react';
+import { Check, Star, Users, School, Sparkles, Volume2, Download, Palette, Briefcase, GraduationCap } from 'lucide-react';
 import { AccessToWorkGuideOptIn } from '@/components/AccessToWorkGuideOptIn';
 import { Footer } from '@/components/Footer';
 import { chromeWebStoreUrl } from '@/lib/chromeExtension';
@@ -234,6 +234,168 @@ const FeatureItem = ({
     <span>{children}</span>
   </div>
 );
+
+/* ---------- DSA Enquiry Card ---------- */
+
+const ROLE_OPTIONS = [
+  { value: '', label: 'I am…' },
+  { value: 'student', label: 'A student' },
+  { value: 'assessor', label: 'A needs assessor' },
+  { value: 'disability_service', label: 'University disability service' },
+  { value: 'parent_guardian', label: 'A parent/guardian' },
+  { value: 'other', label: 'Other' },
+];
+
+const inputStyle: CSSProperties = {
+  width: '100%',
+  padding: '10px 12px',
+  borderRadius: '10px',
+  border: '1px solid #E6DECB',
+  fontSize: '14px',
+  fontFamily: 'inherit',
+  color: '#2B2A28',
+  background: 'white',
+};
+
+const DsaEnquiryCard = () => {
+  const [name, setName] = React.useState('');
+  const [email, setEmail] = React.useState('');
+  const [role, setRole] = React.useState('');
+  const [institution, setInstitution] = React.useState('');
+  const [message, setMessage] = React.useState('');
+  const [company, setCompany] = React.useState(''); // honeypot
+  const [status, setStatus] = React.useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = React.useState('');
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim()) return;
+    setStatus('submitting');
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/dsa/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, role: role || null, institution, message, company }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg((data as any).error || 'Something went wrong. Please try again.');
+        setStatus('error');
+        return;
+      }
+      setStatus('success');
+    } catch {
+      setErrorMsg('Could not reach the server. Please try again.');
+      setStatus('error');
+    }
+  };
+
+  if (status === 'success') {
+    return (
+      <div style={{ padding: '40px 32px', textAlign: 'center' }}>
+        <Check size={32} style={{ color: '#2F7A6B', marginBottom: '12px' }} />
+        <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#2B2A28', marginBottom: '8px' }}>
+          Thanks — we’ve got it
+        </h3>
+        <p style={{ color: '#6B6558', fontSize: '14px' }}>
+          We’ll be in touch within 1–2 working days to confirm the details and send an invoice.
+          A confirmation has also been sent to {email || 'your email'}.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ padding: '32px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '24px' }}>
+        <h3
+          style={{
+            fontSize: '1.5rem',
+            fontWeight: 700,
+            fontFamily: "var(--font-display), 'Fraunces', Georgia, serif",
+            color: '#2B2A28',
+            marginBottom: '4px',
+          }}
+        >
+          DSA Licence
+        </h3>
+        <div style={{ color: '#6B6558', fontSize: '14px' }}>For Disabled Students' Allowance</div>
+      </div>
+
+      <div style={{ marginBottom: '24px' }}>
+        <FeatureItem highlighted>Everything in Pro — fonts, read-aloud, export</FeatureItem>
+        <FeatureItem>Simplify on reading material only, not on your own writing</FeatureItem>
+        <FeatureItem>Rewrite sentence, Writing Coach and Writing Mentor are switched off</FeatureItem>
+        <FeatureItem>Spelling and grammar check — optional, same as every plan</FeatureItem>
+        <FeatureItem>Paid by invoice, arranged directly with us</FeatureItem>
+      </div>
+
+      <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        {/* Honeypot — hidden from real visitors */}
+        <input
+          type="text"
+          value={company}
+          onChange={(e) => setCompany(e.target.value)}
+          autoComplete="off"
+          tabIndex={-1}
+          style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+          aria-hidden="true"
+        />
+        <input
+          type="text"
+          placeholder="Your name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+          style={inputStyle}
+        />
+        <input
+          type="email"
+          placeholder="Your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          style={inputStyle}
+        />
+        <select value={role} onChange={(e) => setRole(e.target.value)} style={inputStyle}>
+          {ROLE_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>{opt.label}</option>
+          ))}
+        </select>
+        <input
+          type="text"
+          placeholder="University or assessor name (optional)"
+          value={institution}
+          onChange={(e) => setInstitution(e.target.value)}
+          style={inputStyle}
+        />
+        <textarea
+          placeholder="Anything else we should know? (optional)"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          rows={3}
+          style={{ ...inputStyle, resize: 'vertical' as const }}
+        />
+        {status === 'error' && (
+          <p style={{ color: '#dc2626', fontSize: '13px', margin: 0 }}>{errorMsg}</p>
+        )}
+        <ModernButton
+          variant="success"
+          size="lg"
+          style={{ width: '100%' }}
+          disabled={status === 'submitting' || !name.trim() || !email.trim()}
+        >
+          {status === 'submitting' ? 'Sending…' : 'Request a DSA licence'}
+        </ModernButton>
+      </form>
+
+      <p style={{ textAlign: 'center', fontSize: '12px', color: '#9C9686', marginTop: '16px' }}>
+        No payment now — we’ll confirm details and send an invoice directly.
+      </p>
+    </div>
+  );
+};
 
 /* ---------- Page ---------- */
 
@@ -949,6 +1111,41 @@ export default function PricingClient() {
                 </div>
               </PricingCard>
             ))}
+          </div>
+        </div>
+
+        {/* DSA Licence */}
+        <div style={{ marginTop: '80px' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              marginBottom: '40px',
+              justifyContent: 'center',
+            }}
+          >
+            <GraduationCap size={24} style={{ color: '#2F7A6B' }} />
+            <h2
+              style={{
+                fontSize: '2rem',
+                fontWeight: 700,
+                fontFamily: "var(--font-display), 'Fraunces', Georgia, serif",
+                color: '#2B2A28',
+                margin: 0,
+              }}
+            >
+              For DSA Assessors &amp; Students
+            </h2>
+          </div>
+          <p style={{ textAlign: 'center', color: '#6B6558', fontSize: '14px', maxWidth: '560px', margin: '0 auto 40px' }}>
+            Disabled Students' Allowance has restrictions on AI tools that write for a student under assessment.
+            Our DSA licence switches those features off — everything else works as normal.
+          </p>
+          <div style={{ maxWidth: '440px', margin: '0 auto' }}>
+            <PricingCard>
+              <DsaEnquiryCard />
+            </PricingCard>
           </div>
         </div>
 
