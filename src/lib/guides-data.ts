@@ -199,6 +199,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedLinks: [
       { label: 'Best writing tools for dyslexia: an honest comparison', href: '/guides/best-writing-tools-for-dyslexia' },
+      { label: 'Dyslexia software for the workplace', href: '/guides/dyslexia-software-for-the-workplace' },
       { label: 'Is DyslexiaWrite funded through Access to Work?', href: '/access-to-work' },
       { label: 'Full feature and pricing comparison', href: '/compare' },
       { label: 'How DyslexiaWrite compares to Grammarly', href: '/vs/grammarly' },
@@ -292,6 +293,7 @@ export const GUIDES: Guide[] = [
     relatedLinks: [
       { label: 'Dyslexia writing support: practical tips and tools', href: '/guides/how-to-write-with-dyslexia' },
       { label: 'Best writing tools for dyslexia: an honest comparison', href: '/guides/best-writing-tools-for-dyslexia' },
+      { label: 'Dyslexia software for the workplace', href: '/guides/dyslexia-software-for-the-workplace' },
       { label: 'Is DyslexiaWrite funded through Access to Work?', href: '/access-to-work' },
       { label: 'How DyslexiaWrite compares to Microsoft Immersive Reader', href: '/vs/immersive-reader' },
       { label: 'Full feature and pricing comparison', href: '/compare' },
@@ -423,6 +425,7 @@ export const GUIDES: Guide[] = [
     relatedLinks: [
       { label: 'Dyslexia writing support: practical tips and tools', href: '/guides/how-to-write-with-dyslexia' },
       { label: 'Best writing tools for dyslexia: an honest comparison', href: '/guides/best-writing-tools-for-dyslexia' },
+      { label: 'Dyslexia software for the workplace', href: '/guides/dyslexia-software-for-the-workplace' },
       { label: 'Is DyslexiaWrite funded through Access to Work?', href: '/access-to-work' },
       { label: 'How DyslexiaWrite compares to Grammarly', href: '/vs/grammarly' },
       { label: 'How DyslexiaWrite compares to ClaroRead', href: '/vs/claroread' },
@@ -533,6 +536,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedLinks: [
       { label: 'Dyslexia writing support: practical tips and tools', href: '/guides/how-to-write-with-dyslexia' },
+      { label: 'Dyslexia software for the workplace', href: '/guides/dyslexia-software-for-the-workplace' },
       { label: 'How DyslexiaWrite compares to Grammarly', href: '/vs/grammarly' },
       { label: 'How DyslexiaWrite compares to ClaroRead', href: '/vs/claroread' },
       { label: 'How DyslexiaWrite compares to Microsoft Immersive Reader', href: '/vs/immersive-reader' },
@@ -545,6 +549,75 @@ export const GUIDES: Guide[] = [
       { label: 'Texthelp — Read&Write', url: 'https://www.texthelp.com/products/read-write-education/' },
       { label: 'Ghotit — Real Writer & Reader', url: 'https://www.ghotit.com/' },
       { label: 'ClaroSoftware — ClaroRead', url: 'https://www.clarosoftware.com/claroread' },
+    ],
+  },
+  {
+    slug: 'dyslexia-software-for-the-workplace',
+    title: 'Dyslexia Software for the Workplace: A Practical Guide',
+    h1: 'Dyslexia Software for the Workplace',
+    description:
+      'What dyslexia support actually looks like at work, how it gets paid for — individually through Access to Work or organisation-wide — and what to check before choosing a tool.',
+    publishedAt: '2026-12-22',
+    readingTime: '6 min read',
+    author: { name: 'Simon Lane', title: 'Founder, DyslexiaWrite' },
+    ctaText: 'See how DyslexiaWrite works for one person, or get a quote for your whole team',
+    sections: [
+      {
+        paragraphs: [
+          "Dyslexia at work usually shows up in the gaps around the job itself — writing emails that sound as capable as you are, reading dense reports without losing the thread, proofreading something before it goes to a client. The right software closes those gaps, but \"the right software\" depends on whether you're buying it for yourself or for a team, and that changes both what you need and how it gets funded.",
+        ],
+      },
+      {
+        heading: 'Buying for yourself',
+        paragraphs: [
+          "If you're an employed or self-employed adult in the UK, Access to Work — a government grant, not a loan — can fund assistive software like DyslexiaWrite, subject to an assessment and approval. It isn't automatic, and the employer isn't the one applying; you are. We've written a full walkthrough of the application process, including the wording that tends to speed approval up.",
+        ],
+      },
+      {
+        heading: 'Buying for a team',
+        paragraphs: [
+          "If you're in HR, L&D, or managing a team with one or more dyslexic employees, an individual Access to Work claim per person doesn't scale, and it puts the burden on each employee to self-identify and apply. An organisation-wide licence covers everyone under one agreement — no individual applications, no per-person assessment — and is usually the more practical route once you're past a handful of people. We quote this directly rather than through a self-serve checkout, since team size and rollout vary enough that a fixed price rarely fits.",
+        ],
+      },
+      {
+        heading: 'What to check before choosing a tool',
+        paragraphs: [
+          "Workplace software has a few requirements that consumer tools don't always meet:",
+        ],
+        list: [
+          "Does it work across what you actually use — email, Word/Google Docs, Slack or Teams — or only inside its own editor?",
+          "What happens to the text people type? Several \"AI writing\" tools send everything through a third-party model by default; for work content, check what's logged and where.",
+          "Does it explain writing issues in plain language, or only with grammatical terms (passive voice, subordinate clause) that are their own barrier for some dyslexic adults?",
+          "Can it be rolled out and billed as one licence, or does each person need to sign up and pay individually?",
+          "Reasonable adjustments under the Equality Act 2010 don't require a specific product — they require that the barrier is actually removed, so it's worth checking a tool against the actual task, not just a feature list.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does Access to Work cover software for my job?',
+        a: 'It can — Access to Work can fund assistive writing software like DyslexiaWrite in full for employed and self-employed adults in England, Scotland and Wales, subject to an assessment and approval. See our full Access to Work guide for the application process.',
+      },
+      {
+        q: 'How do we get this for a whole team rather than one person at a time?',
+        a: "Get a quote through our Enterprise page — tell us roughly how many people and we'll come back with pricing and rollout details. There's no self-serve checkout for team licences since requirements vary too much for a fixed price.",
+      },
+      {
+        q: 'Is dyslexia support at work a legal requirement?',
+        a: 'In the UK, dyslexia can be a disability under the Equality Act 2010, which requires employers to make reasonable adjustments. What counts as reasonable depends on the role and the barrier, not a specific product.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Access to Work: funding guide for individuals', href: '/access-to-work' },
+      { label: 'Get a quote for your team', href: '/enterprise' },
+      { label: 'Dyslexia writing support: practical tips and tools', href: '/guides/how-to-write-with-dyslexia' },
+      { label: 'Best writing tools for dyslexia: an honest comparison', href: '/guides/best-writing-tools-for-dyslexia' },
+      { label: 'Full feature and pricing comparison', href: '/compare' },
+    ],
+    references: [
+      { label: 'GOV.UK — Access to Work: get support if you have a disability or health condition', url: 'https://www.gov.uk/access-to-work' },
+      { label: 'Equality Act 2010 (legislation.gov.uk)', url: 'https://www.legislation.gov.uk/ukpga/2010/15/contents' },
+      { label: 'British Dyslexia Association — dyslexia in the workplace', url: 'https://www.bdadyslexia.org.uk/dyslexia/dyslexia-in-the-workplace' },
     ],
   },
 ];

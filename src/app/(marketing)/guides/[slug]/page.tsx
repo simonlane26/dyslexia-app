@@ -5,7 +5,7 @@ import { GUIDES, getGuideBySlug } from '@/lib/guides-data';
 import { guideArticleSchema, guideFaqSchema } from '@/app/schema';
 import { landing } from '@/lib/landingTheme';
 import { Footer } from '@/components/Footer';
-import { chromeWebStoreUrl } from '@/lib/chromeExtension';
+import { GuideCta } from '@/components/GuideCta';
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -78,6 +78,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           {' · '}
           {guide.readingTime}
         </div>
+
+        <GuideCta slug={guide.slug} variant="top" text={guide.ctaText} />
 
         {guide.sections.map((section, i) => (
           <section key={i} style={{ marginBottom: '30px' }}>
@@ -163,44 +165,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
         )}
 
-        <div
-          style={{
-            marginTop: '48px',
-            padding: '28px 30px',
-            borderRadius: '16px',
-            backgroundColor: landing.amberTint,
-            textAlign: 'center',
-          }}
-        >
-          <p style={{ fontSize: '15px', color: landing.ink, marginBottom: '16px', fontWeight: 600 }}>
-            {guide.ctaText ?? 'Want to try the tools mentioned here?'}
-          </p>
-          <Link
-            href="/sign-up"
-            style={{
-              display: 'inline-block',
-              padding: '12px 26px',
-              borderRadius: '24px',
-              background: landing.amber,
-              color: '#fff',
-              fontWeight: 700,
-              fontSize: '14px',
-              textDecoration: 'none',
-            }}
-          >
-            Start free — no card needed
-          </Link>
-          <div style={{ marginTop: '12px' }}>
-            <a
-              href={chromeWebStoreUrl('guides')}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ fontSize: '13px', fontWeight: 600, color: landing.teal, textDecoration: 'none' }}
-            >
-              Or Add to Chrome →
-            </a>
-          </div>
-        </div>
+        <GuideCta slug={guide.slug} variant="bottom" text={guide.ctaText} />
 
         {guide.references && guide.references.length > 0 && (
           <div style={{ marginTop: '40px', paddingTop: '24px', borderTop: `1px solid ${landing.line}` }}>
